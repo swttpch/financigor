@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Account {
+  id            Int       @id @default(autoincrement())
+  slug          String    @unique
+  desc          String?
+  expense       Expense[]
+  outgoingFlows Flow[]    @relation("FromAccount")
+  incomingFlows Flow[]    @relation("ToAccount")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+}
+
+model Expense {
+  id                  Int           @id @default(autoincrement())
+  name                String
+  account             Account       @relation(fields: [accountId], references: [id])
+  accountId           Int
+  extendedExpenseData Json?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+  deletedAt           DateTime?
+  flows               ExpenseFlow[]
+}
+
+model ExpenseFlow {
+  expense           Expense  @relation(fields: [expenseId], references: [id])
+  expenseId         Int
+  flow              Flow?    @relation(fields: [flowId], references: [id])
+  flowId            Int?
+  originalAmount    Decimal
+  dueDate           DateTime
+  installmentNumber Int
+  isPayed           Boolean  @default(false)
+
+  @@id([expenseId, installmentNumber])
+}
+
+model Flow {
+  id            Int           @id @default(autoincrement())
+  amount        Decimal
+  accountFrom   Account       @relation("FromAccount", fields: [accountFromId], references: [id])
+  accountFromId Int
+  accountTo     Account       @relation("ToAccount", fields: [accountToId], references: [id])
+  accountToId   Int
+  occuredAt     DateTime
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  deletedAt     DateTime?
+  expenseFlows  ExpenseFlow[]
+}

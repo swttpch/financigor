@@ -37,6 +37,7 @@ export type AccountSumAggregateOutputType = {
 export type AccountMinAggregateOutputType = {
   id: number | null
   slug: string | null
+  name: string | null
   desc: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,6 +47,7 @@ export type AccountMinAggregateOutputType = {
 export type AccountMaxAggregateOutputType = {
   id: number | null
   slug: string | null
+  name: string | null
   desc: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +57,7 @@ export type AccountMaxAggregateOutputType = {
 export type AccountCountAggregateOutputType = {
   id: number
   slug: number
+  name: number
   desc: number
   createdAt: number
   updatedAt: number
@@ -74,6 +77,7 @@ export type AccountSumAggregateInputType = {
 export type AccountMinAggregateInputType = {
   id?: true
   slug?: true
+  name?: true
   desc?: true
   createdAt?: true
   updatedAt?: true
@@ -83,6 +87,7 @@ export type AccountMinAggregateInputType = {
 export type AccountMaxAggregateInputType = {
   id?: true
   slug?: true
+  name?: true
   desc?: true
   createdAt?: true
   updatedAt?: true
@@ -92,6 +97,7 @@ export type AccountMaxAggregateInputType = {
 export type AccountCountAggregateInputType = {
   id?: true
   slug?: true
+  name?: true
   desc?: true
   createdAt?: true
   updatedAt?: true
@@ -188,6 +194,7 @@ export type AccountGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type AccountGroupByOutputType = {
   id: number
   slug: string
+  name: string
   desc: string | null
   createdAt: Date
   updatedAt: Date
@@ -220,6 +227,7 @@ export type AccountWhereInput = {
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   id?: Prisma.IntFilter<"Account"> | number
   slug?: Prisma.StringFilter<"Account"> | string
+  name?: Prisma.StringFilter<"Account"> | string
   desc?: Prisma.StringNullableFilter<"Account"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Account"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Account"> | Date | string
@@ -232,6 +240,7 @@ export type AccountWhereInput = {
 export type AccountOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   desc?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -247,6 +256,7 @@ export type AccountWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
   OR?: Prisma.AccountWhereInput[]
   NOT?: Prisma.AccountWhereInput | Prisma.AccountWhereInput[]
+  name?: Prisma.StringFilter<"Account"> | string
   desc?: Prisma.StringNullableFilter<"Account"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Account"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Account"> | Date | string
@@ -259,6 +269,7 @@ export type AccountWhereUniqueInput = Prisma.AtLeast<{
 export type AccountOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   desc?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -276,6 +287,7 @@ export type AccountScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AccountScalarWhereWithAggregatesInput | Prisma.AccountScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"Account"> | number
   slug?: Prisma.StringWithAggregatesFilter<"Account"> | string
+  name?: Prisma.StringWithAggregatesFilter<"Account"> | string
   desc?: Prisma.StringNullableWithAggregatesFilter<"Account"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Account"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Account"> | Date | string
@@ -284,6 +296,7 @@ export type AccountScalarWhereWithAggregatesInput = {
 
 export type AccountCreateInput = {
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -296,6 +309,7 @@ export type AccountCreateInput = {
 export type AccountUncheckedCreateInput = {
   id?: number
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -307,6 +321,7 @@ export type AccountUncheckedCreateInput = {
 
 export type AccountUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -319,6 +334,7 @@ export type AccountUpdateInput = {
 export type AccountUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -331,6 +347,7 @@ export type AccountUncheckedUpdateInput = {
 export type AccountCreateManyInput = {
   id?: number
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -339,6 +356,7 @@ export type AccountCreateManyInput = {
 
 export type AccountUpdateManyMutationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -348,6 +366,7 @@ export type AccountUpdateManyMutationInput = {
 export type AccountUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -357,6 +376,7 @@ export type AccountUncheckedUpdateManyInput = {
 export type AccountCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -370,6 +390,7 @@ export type AccountAvgOrderByAggregateInput = {
 export type AccountMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,6 +400,7 @@ export type AccountMaxOrderByAggregateInput = {
 export type AccountMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   slug?: Prisma.SortOrder
+  name?: Prisma.SortOrder
   desc?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -462,6 +484,7 @@ export type AccountUpdateOneRequiredWithoutIncomingFlowsNestedInput = {
 
 export type AccountCreateWithoutExpenseInput = {
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -473,6 +496,7 @@ export type AccountCreateWithoutExpenseInput = {
 export type AccountUncheckedCreateWithoutExpenseInput = {
   id?: number
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -499,6 +523,7 @@ export type AccountUpdateToOneWithWhereWithoutExpenseInput = {
 
 export type AccountUpdateWithoutExpenseInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -510,6 +535,7 @@ export type AccountUpdateWithoutExpenseInput = {
 export type AccountUncheckedUpdateWithoutExpenseInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -520,6 +546,7 @@ export type AccountUncheckedUpdateWithoutExpenseInput = {
 
 export type AccountCreateWithoutOutgoingFlowsInput = {
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -531,6 +558,7 @@ export type AccountCreateWithoutOutgoingFlowsInput = {
 export type AccountUncheckedCreateWithoutOutgoingFlowsInput = {
   id?: number
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -546,6 +574,7 @@ export type AccountCreateOrConnectWithoutOutgoingFlowsInput = {
 
 export type AccountCreateWithoutIncomingFlowsInput = {
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -557,6 +586,7 @@ export type AccountCreateWithoutIncomingFlowsInput = {
 export type AccountUncheckedCreateWithoutIncomingFlowsInput = {
   id?: number
   slug: string
+  name: string
   desc?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -583,6 +613,7 @@ export type AccountUpdateToOneWithWhereWithoutOutgoingFlowsInput = {
 
 export type AccountUpdateWithoutOutgoingFlowsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -594,6 +625,7 @@ export type AccountUpdateWithoutOutgoingFlowsInput = {
 export type AccountUncheckedUpdateWithoutOutgoingFlowsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -615,6 +647,7 @@ export type AccountUpdateToOneWithWhereWithoutIncomingFlowsInput = {
 
 export type AccountUpdateWithoutIncomingFlowsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -626,6 +659,7 @@ export type AccountUpdateWithoutIncomingFlowsInput = {
 export type AccountUncheckedUpdateWithoutIncomingFlowsInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
   desc?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -686,6 +720,7 @@ export type AccountCountOutputTypeCountIncomingFlowsArgs<ExtArgs extends runtime
 export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  name?: boolean
   desc?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -699,6 +734,7 @@ export type AccountSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type AccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  name?: boolean
   desc?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -708,6 +744,7 @@ export type AccountSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type AccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   slug?: boolean
+  name?: boolean
   desc?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -717,13 +754,14 @@ export type AccountSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
 export type AccountSelectScalar = {
   id?: boolean
   slug?: boolean
+  name?: boolean
   desc?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "desc" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["account"]>
+export type AccountOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "desc" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["account"]>
 export type AccountInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   expense?: boolean | Prisma.Account$expenseArgs<ExtArgs>
   outgoingFlows?: boolean | Prisma.Account$outgoingFlowsArgs<ExtArgs>
@@ -743,6 +781,7 @@ export type $AccountPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     slug: string
+    name: string
     desc: string | null
     createdAt: Date
     updatedAt: Date
@@ -1175,6 +1214,7 @@ export interface Prisma__AccountClient<T, Null = never, ExtArgs extends runtime.
 export interface AccountFieldRefs {
   readonly id: Prisma.FieldRef<"Account", 'Int'>
   readonly slug: Prisma.FieldRef<"Account", 'String'>
+  readonly name: Prisma.FieldRef<"Account", 'String'>
   readonly desc: Prisma.FieldRef<"Account", 'String'>
   readonly createdAt: Prisma.FieldRef<"Account", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Account", 'DateTime'>

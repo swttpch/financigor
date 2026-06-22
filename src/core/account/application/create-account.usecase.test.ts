@@ -6,19 +6,26 @@ import { CreateAccountUseCase } from "./create-account.usecase";
 const mockAccount: Account = {
   id: 1,
   slug: "assets:bank",
-  desc: "bank of year",
+  desc: "my bank account",
+  name: "Bank",
 };
 
 const mockAccountRepository: AccountRepository = {
   create: jest.fn().mockResolvedValue(mockAccount),
+  findBySlug: jest.fn(),
 };
+
+beforeEach(() => {
+  jest.clearAllMocks();
+});
 
 describe("CreateAccountUseCase", () => {
   const useCase = new CreateAccountUseCase(mockAccountRepository);
   it("should create a account with slug and description", async () => {
     const result = await useCase.execute({
       slug: "assets:bank",
-      desc: "bank of year",
+      desc: "my bank account",
+      name: "Bank",
     });
 
     expect(mockAccountRepository.create).toHaveBeenCalledWith({
@@ -28,14 +35,14 @@ describe("CreateAccountUseCase", () => {
     expect(mockAccountRepository.create).toHaveBeenCalledTimes(1);
 
     expect(result).toBe(mockAccount);
-
-    jest.clearAllMocks();
   });
+
   it("should throw InvalidAccountSlugException if slug has space within it", async () => {
     try {
       const result = await useCase.execute({
-        slug: "assets:bank 2",
-        desc: "bank of year",
+        slug: "liabilities:credit card",
+        desc: "My credit card account",
+        name: "Credit Card",
       });
     } catch (e) {
       expect(e).toBeInstanceOf(InvalidAccountSlugException);

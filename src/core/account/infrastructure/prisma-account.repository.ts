@@ -9,12 +9,14 @@ export class PrismaAccountRepository implements AccountRepository {
       data: {
         slug: account.slug,
         desc: account.desc,
+        name: account.name,
       },
     });
 
     return {
       id: newAccount.id,
       slug: newAccount.slug,
+      name: newAccount.name,
       desc: newAccount.desc || undefined,
     };
   }

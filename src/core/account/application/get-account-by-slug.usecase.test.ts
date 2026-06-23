@@ -1,3 +1,4 @@
+import { catchToResult } from "@/lib/shared/catch-to-result";
 import { Account } from "../domain/account.entity";
 import { AccountRepository } from "../domain/account.repository";
 import { InvalidAccountSlugException } from "../domain/exceptions/invalid-account-slug.exception";
@@ -22,20 +23,24 @@ beforeEach(() => {
 describe("GetAccountBySlugUseCase", () => {
   const useCase = new GetAccountBySlugUseCase(mockAccountRepository);
   it("should return an account", async () => {
-    const result = await useCase.execute("liabilities:credit_card");
+    const [result, error] = await catchToResult(
+      async () => await useCase.execute("liabilities:credit_card"),
+    );
     expect(mockAccountRepository.findBySlug).toHaveBeenCalledWith(
       "liabilities:credit_card",
     );
     expect(mockAccountRepository.findBySlug).toHaveBeenCalledTimes(1);
 
     expect(result).toBe(mockAccount);
+
+    expect(error).toBeNull();
   });
   it("should throw InvalidAccountSlugException cause of invalid slug", async () => {
-    try {
-      const result = await useCase.execute("liabilities:credit card");
-    } catch (e) {
-      expect(e).toBeInstanceOf(InvalidAccountSlugException);
-      expect(mockAccountRepository.findBySlug).toHaveBeenCalledTimes(0);
-    }
+    const [result, e] = await catchToResult(
+      async () => await useCase.execute("liabilities:credit card"),
+    );
+    expect(result).toBeNull();
+    expect(e).toBeInstanceOf(InvalidAccountSlugException);
+    expect(mockAccountRepository.findBySlug).toHaveBeenCalledTimes(0);
   });
 });

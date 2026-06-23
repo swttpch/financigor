@@ -1,25 +1,24 @@
+import { catchToResult } from "@/lib/shared/catch-to-result";
 import { NormalizeAccountSlug, ValidateAccountSlug } from "./account.entity";
 import { InvalidAccountSlugException } from "./exceptions/invalid-account-slug.exception";
 
 describe("ValidateAccountSlug", () => {
   it("should be invalid slug when string contains space", () => {
-    try {
-      const slug = "liabilities:credit card";
-      const result = ValidateAccountSlug.validate(slug);
-      expect(result).toBe(false);
-    } catch (e) {
-      expect(e).toBeInstanceOf(InvalidAccountSlugException);
-    }
+    const slug = "liabilities:credit card";
+    const [result, error] = catchToResult(() =>
+      ValidateAccountSlug.validate(slug),
+    );
+    expect(error).toBeInstanceOf(InvalidAccountSlugException);
+    expect(result).toBeNull();
   });
 
   it("should be a valid slug", () => {
-    try {
-      const slug = "liabilities:credit_card";
-      const result = ValidateAccountSlug.validate(slug);
-      expect(result).toBe(true);
-    } catch (e) {
-      expect(e).toBeInstanceOf(InvalidAccountSlugException);
-    }
+    const slug = "liabilities:credit_card";
+    const [result, error] = catchToResult(() =>
+      ValidateAccountSlug.validate(slug),
+    );
+    expect(result).toBe(true);
+    expect(error).toBeNull();
   });
 });
 
